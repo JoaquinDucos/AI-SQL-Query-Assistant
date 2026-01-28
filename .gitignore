@@ -124,26 +124,12 @@ docker-compose.override.yml
 .docker/
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# EVALUATION & BENCHMARK OUTPUTS (Generated - now stored in DB)
+# EVALUATION & BENCHMARK OUTPUTS
 # ═══════════════════════════════════════════════════════════════════════════════
-backend/app/evaluation/evaluation_results.json
-backend/app/evaluation/eval_status.json
-backend/app/evaluation/evaluation_status.json
-backend/app/evaluation/benchmark_results.json
-backend/app/evaluation/custom_test_cases.json
 **/evaluation.db
 **/evaluation.db-*
 
-# ═══════════════════════════════════════════════════════════════════════════════
-# BMAD & DEVELOPMENT ARTIFACTS (Not needed for delivery)
-# ═══════════════════════════════════════════════════════════════════════════════
-_bmad/
-_bmad-output/
-understanding-BMAD.md
-Understanding BMAD*.pdf
-Take-Home Assignment*.pdf
-agent-transcripts/
-assets/
+
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # MISCELLANEOUS
