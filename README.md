@@ -293,7 +293,7 @@ Built-in benchmarking allows:
 | **Embedded (chosen)** | Single container, fast | Larger image |
 | **External API** | Scalable | Requires network |
 
-We chose **embedded** for simplicity and KISS compliance.
+I chose **embedded** for security, simplicity and KISS compliance.
 
 ---
 
@@ -531,4 +531,3 @@ MIT
 - [HuggingFace Transformers](https://huggingface.co/transformers/)
 - [Defog SQLCoder](https://github.com/defog-ai/sqlcoder)
 - [AirLLM](https://github.com/lyogavin/airllm)
-- [BMAD Methodology](https://github.com/bmad-code-org/BMAD-METHOD)
