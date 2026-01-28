@@ -1,0 +1,40 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SQL Query Backend - Python Dependencies
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# Web Framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.18
+
+# Data Validation
+pydantic==2.10.4
+pydantic-settings==2.7.1
+
+# HTTP Client
+httpx==0.28.1
+
+# AirLLM - Run large models on limited hardware!
+airllm==2.11.0
+
+# PyTorch (CPU version for wider compatibility, GPU will auto-detect)
+torch>=2.0.0
+
+# Transformers & Tokenizers
+transformers>=4.40.0
+tokenizers>=0.19.0
+accelerate>=0.30.0
+sentencepiece>=0.2.0
+
+# Quantization support for AirLLM
+bitsandbytes>=0.43.0
+
+# Apple Silicon support (MLX)
+mlx>=0.20.0; platform_system == "Darwin" and platform_machine == "arm64"
+mlx-lm>=0.20.0; platform_system == "Darwin" and platform_machine == "arm64"
+
+# Database
+# SQLite is built-in to Python
+
+# Utilities
+python-dotenv==1.0.1

@@ -1,0 +1,159 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# DEPENDENCIES
+# ═══════════════════════════════════════════════════════════════════════════════
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+.Python
+env/
+venv/
+.venv/
+pip-wheel-metadata/
+*.egg-info/
+.eggs/
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# BUILD OUTPUTS
+# ═══════════════════════════════════════════════════════════════════════════════
+.next/
+out/
+dist/
+build/
+*.egg
+*.whl
+.turbo/
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# IDE & EDITOR
+# ═══════════════════════════════════════════════════════════════════════════════
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# OS FILES
+# ═══════════════════════════════════════════════════════════════════════════════
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# ENVIRONMENT & SECRETS (CRITICAL!)
+# ═══════════════════════════════════════════════════════════════════════════════
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+*.env
+secrets/
+credentials/
+*.pem
+*.key
+*.crt
+.huggingface/
+huggingface_token.txt
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# LOGS
+# ═══════════════════════════════════════════════════════════════════════════════
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# DATABASES (LOCAL)
+# ═══════════════════════════════════════════════════════════════════════════════
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-shm
+*.db-wal
+backend/data/
+chat_history.db
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# ML MODELS & CACHE (VERY LARGE!)
+# ═══════════════════════════════════════════════════════════════════════════════
+model_shards/
+models/
+*.bin
+*.safetensors
+*.gguf
+*.onnx
+*.pt
+*.pth
+*.h5
+.cache/
+huggingface/
+transformers_cache/
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# TESTING
+# ═══════════════════════════════════════════════════════════════════════════════
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.py,cover
+nosetests.xml
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# DOCKER
+# ═══════════════════════════════════════════════════════════════════════════════
+docker-compose.override.yml
+.docker/
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# EVALUATION & BENCHMARK OUTPUTS (Generated - now stored in DB)
+# ═══════════════════════════════════════════════════════════════════════════════
+backend/app/evaluation/evaluation_results.json
+backend/app/evaluation/eval_status.json
+backend/app/evaluation/evaluation_status.json
+backend/app/evaluation/benchmark_results.json
+backend/app/evaluation/custom_test_cases.json
+**/evaluation.db
+**/evaluation.db-*
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# BMAD & DEVELOPMENT ARTIFACTS (Not needed for delivery)
+# ═══════════════════════════════════════════════════════════════════════════════
+_bmad/
+_bmad-output/
+understanding-BMAD.md
+Understanding BMAD*.pdf
+Take-Home Assignment*.pdf
+agent-transcripts/
+assets/
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# MISCELLANEOUS
+# ═══════════════════════════════════════════════════════════════════════════════
+*.bak
+*.tmp
+*.temp
+*.swp
+*.orig
+*~
+.ipynb_checkpoints/
+*.ipynb
+Untitled*.py

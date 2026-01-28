@@ -1,0 +1,94 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SQL Query Application - Docker Compose
+# Natural Language to SQL using AirLLM (runs 34B models on 4GB VRAM!)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+services:
+  # ─────────────────────────────────────────────────────────────────────────────
+  # BACKEND - FastAPI with AirLLM (Text-to-SQL Engine)
+  # ─────────────────────────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sql-query-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount CSV data (read-only)
+      - ./data.csv:/app/data.csv:ro
+      # Persist SQLite database
+      - sqlite_data:/app/data
+      # Persist HuggingFace model cache (important for AirLLM!)
+      - model_cache:/root/.cache/huggingface
+      # Persist AirLLM layer shards
+      - airllm_shards:/app/model_shards
+    environment:
+      # Model Configuration (start with 3B for faster startup, upgrade via UI)
+      - MODEL_NAME=Qwen/Qwen2.5-Coder-3B-Instruct
+      - FALLBACK_MODEL=Qwen/Qwen2.5-0.5B-Instruct
+      - MODEL_COMPRESSION=4bit
+      - USE_AIRLLM=true
+      # Database Configuration
+      - DATABASE_PATH=/app/data/sales.db
+      - CSV_PATH=/app/data.csv
+      # AirLLM Configuration
+      - AIRLLM_SHARDS_PATH=/app/model_shards
+      # Logging
+      - LOG_LEVEL=INFO
+      # HuggingFace (optional, for gated models)
+      - HF_TOKEN=${HF_TOKEN:-}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s  # Model loading can take time
+    restart: unless-stopped
+    networks:
+      - sql-query-network
+    deploy:
+      resources:
+        limits:
+          memory: 16G  # Can run on less with AirLLM layer sharding
+        reservations:
+          memory: 4G   # Minimum for AirLLM
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # FRONTEND - Next.js 15 Chat Interface
+  # ─────────────────────────────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: sql-query-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+      - BACKEND_URL=http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - sql-query-network
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# NETWORKS
+# ═══════════════════════════════════════════════════════════════════════════════
+networks:
+  sql-query-network:
+    driver: bridge
+    name: sql-query-network
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# VOLUMES
+# ═══════════════════════════════════════════════════════════════════════════════
+volumes:
+  sqlite_data:
+    name: sql-query-sqlite-data
+  model_cache:
+    name: sql-query-model-cache
+  airllm_shards:
+    name: sql-query-airllm-shards

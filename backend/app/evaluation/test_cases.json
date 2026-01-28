@@ -1,0 +1,192 @@
+{
+  "version": "2.0",
+  "description": "Comprehensive Text-to-SQL Test Suite - Real Tests, No Mocks!",
+  "categories": ["aggregation", "top_n", "filtering", "time", "complex", "edge_cases"],
+  "difficulties": ["easy", "medium", "hard"],
+  "test_cases": [
+    {
+      "id": "agg_001",
+      "question": "How many transactions are there?",
+      "expected_sql_patterns": ["SELECT", "COUNT", "FROM", "sales"],
+      "expected_row_count": 1,
+      "category": "aggregation",
+      "difficulty": "easy",
+      "description": "Basic count aggregation"
+    },
+    {
+      "id": "agg_002",
+      "question": "What is the total revenue?",
+      "expected_sql_patterns": ["SELECT", "SUM", "total", "FROM", "sales"],
+      "expected_row_count": 1,
+      "category": "aggregation",
+      "difficulty": "easy",
+      "description": "Sum aggregation on total column"
+    },
+    {
+      "id": "agg_003",
+      "question": "What is the average transaction value?",
+      "expected_sql_patterns": ["SELECT", "AVG", "FROM", "sales"],
+      "expected_row_count": 1,
+      "category": "aggregation",
+      "difficulty": "easy",
+      "description": "Average calculation"
+    },
+    {
+      "id": "agg_004",
+      "question": "How many unique products are there?",
+      "expected_sql_patterns": ["SELECT", "COUNT", "DISTINCT", "product_name", "FROM", "sales"],
+      "expected_row_count": 1,
+      "category": "aggregation",
+      "difficulty": "medium",
+      "description": "Count distinct values"
+    },
+    {
+      "id": "agg_005",
+      "question": "What is the minimum and maximum price?",
+      "expected_sql_patterns": ["SELECT", "MIN", "MAX", "price", "FROM", "sales"],
+      "expected_row_count": 1,
+      "category": "aggregation",
+      "difficulty": "medium",
+      "description": "Multiple aggregation functions"
+    },
+    {
+      "id": "top_001",
+      "question": "What is the most bought product?",
+      "expected_sql_patterns": ["SELECT", "product_name", "SUM", "quantity", "GROUP BY", "ORDER BY", "DESC"],
+      "category": "top_n",
+      "difficulty": "medium",
+      "description": "Top 1 with GROUP BY"
+    },
+    {
+      "id": "top_002",
+      "question": "What are the top 5 products by revenue?",
+      "expected_sql_patterns": ["SELECT", "product_name", "SUM", "total", "GROUP BY", "ORDER BY", "DESC", "LIMIT"],
+      "expected_row_count": 5,
+      "category": "top_n",
+      "difficulty": "medium",
+      "description": "Top N with LIMIT"
+    },
+    {
+      "id": "top_003",
+      "question": "Which waiter has the highest sales?",
+      "expected_sql_patterns": ["SELECT", "waiter", "SUM", "GROUP BY", "ORDER BY", "DESC"],
+      "category": "top_n",
+      "difficulty": "medium",
+      "description": "Top performer by aggregate"
+    },
+    {
+      "id": "top_004",
+      "question": "What are the top 3 busiest hours?",
+      "expected_sql_patterns": ["SELECT", "hour", "COUNT", "GROUP BY", "ORDER BY", "DESC", "LIMIT"],
+      "expected_row_count": 3,
+      "category": "top_n",
+      "difficulty": "medium",
+      "description": "Top N time-based analysis"
+    },
+    {
+      "id": "filter_001",
+      "question": "How many sales happened on Monday?",
+      "expected_sql_patterns": ["SELECT", "COUNT", "WHERE", "Monday"],
+      "expected_row_count": 1,
+      "category": "filtering",
+      "difficulty": "easy",
+      "description": "Simple WHERE filter"
+    },
+    {
+      "id": "filter_002",
+      "question": "What is the most bought product on Fridays?",
+      "expected_sql_patterns": ["SELECT", "product_name", "WHERE", "Friday", "GROUP BY", "ORDER BY", "DESC"],
+      "category": "filtering",
+      "difficulty": "medium",
+      "description": "Filter + aggregation + ordering"
+    },
+    {
+      "id": "filter_003",
+      "question": "Show all sales where quantity is greater than 5",
+      "expected_sql_patterns": ["SELECT", "FROM", "sales", "WHERE", "quantity", ">"],
+      "category": "filtering",
+      "difficulty": "easy",
+      "description": "Comparison filter"
+    },
+    {
+      "id": "filter_004",
+      "question": "What products were sold between 10am and 2pm?",
+      "expected_sql_patterns": ["SELECT", "product_name", "WHERE", "hour"],
+      "category": "filtering",
+      "difficulty": "medium",
+      "description": "Range filter on time"
+    },
+    {
+      "id": "time_001",
+      "question": "Which day of the week has the most sales?",
+      "expected_sql_patterns": ["SELECT", "week_day", "COUNT", "GROUP BY", "ORDER BY", "DESC"],
+      "category": "time",
+      "difficulty": "medium",
+      "description": "Day-based aggregation"
+    },
+    {
+      "id": "time_002",
+      "question": "What are the busiest hours for sales?",
+      "expected_sql_patterns": ["SELECT", "hour", "COUNT", "GROUP BY", "ORDER BY", "DESC"],
+      "category": "time",
+      "difficulty": "medium",
+      "description": "Hour-based analysis"
+    },
+    {
+      "id": "time_003",
+      "question": "How do sales compare between weekdays and weekends?",
+      "expected_sql_patterns": ["SELECT", "week_day", "COUNT", "GROUP BY"],
+      "category": "time",
+      "difficulty": "hard",
+      "description": "Weekday vs weekend comparison"
+    },
+    {
+      "id": "complex_001",
+      "question": "What is the average revenue per waiter on Fridays?",
+      "expected_sql_patterns": ["SELECT", "waiter", "AVG", "WHERE", "Friday", "GROUP BY"],
+      "category": "complex",
+      "difficulty": "hard",
+      "description": "Multiple conditions + aggregation"
+    },
+    {
+      "id": "complex_002",
+      "question": "Which product has the highest average price per transaction?",
+      "expected_sql_patterns": ["SELECT", "product_name", "AVG", "price", "GROUP BY", "ORDER BY", "DESC"],
+      "category": "complex",
+      "difficulty": "hard",
+      "description": "Average per group with ordering"
+    },
+    {
+      "id": "complex_003",
+      "question": "Show products that sold more than 100 units total",
+      "expected_sql_patterns": ["SELECT", "product_name", "SUM", "quantity", "GROUP BY", "HAVING"],
+      "category": "complex",
+      "difficulty": "hard",
+      "description": "GROUP BY with HAVING clause"
+    },
+    {
+      "id": "edge_001",
+      "question": "List all distinct waiters",
+      "expected_sql_patterns": ["SELECT", "DISTINCT", "waiter", "FROM", "sales"],
+      "category": "edge_cases",
+      "difficulty": "easy",
+      "description": "Simple distinct query"
+    },
+    {
+      "id": "edge_002",
+      "question": "What is the total quantity sold?",
+      "expected_sql_patterns": ["SELECT", "SUM", "quantity", "FROM", "sales"],
+      "expected_row_count": 1,
+      "category": "edge_cases",
+      "difficulty": "easy",
+      "description": "Sum of quantity"
+    }
+  ],
+  "benchmark_models": [
+    {"key": "qwen-0.5b", "name": "Qwen 0.5B", "category": "fast"},
+    {"key": "qwen-1.5b", "name": "Qwen Coder 1.5B", "category": "balanced"},
+    {"key": "qwen-3b", "name": "Qwen Coder 3B", "category": "balanced"},
+    {"key": "sqlcoder-7b", "name": "SQLCoder 7B", "category": "accurate"},
+    {"key": "sqlcoder-15b", "name": "SQLCoder 15B", "category": "accurate"}
+  ]
+}
